@@ -1,0 +1,40 @@
+.widget-title {
+  padding: 4px 8px 12px 8px;
+}
+
+.widget-title > label {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.widget-title > button {
+  background: var(--bg-widget);
+  border-radius: var(--radius-widget);
+  padding: 4px 10px;
+  color: var(--text-secondary);
+  transition: background var(--t-fast);
+}
+
+.widget-title > button:hover {
+  background: var(--accent-dim);
+}
+
+.widget-dnd {
+  padding: 8px;
+  margin-bottom: 8px;
+  background: var(--bg-widget);
+  border-radius: var(--radius-widget);
+}
+
+.widget-dnd > label {
+  color: var(--text-primary);
+}
+
+.widget-dnd > switch {
+  border-radius: var(--radius-widget);
+}
+
+.widget-dnd > switch:checked {
+  background: var(--accent);
+}

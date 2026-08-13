@@ -1,0 +1,24 @@
+#!/bin/sh
+# Usage: set-wallpaper /path/to/image.png
+# hyprpaper.conf's static preload/wallpaper is ignored by this hyprpaper build,
+# so this also rewrites hyprland.lua's IPC autostart line to persist the change.
+# `preload` always errors on this hyprpaper build (invalid hyprpaper request)
+# even though `wallpaper` still works without it - ignore its exit status.
+
+[ -n "$1" ] || { echo "usage: set-wallpaper /path/to/image.png" >&2; exit 1; }
+img="$(realpath "$1")"
+[ -f "$img" ] || { echo "no such file: $img" >&2; exit 1; }
+
+old="$(hyprctl hyprpaper listactive | awk '{print $2}' | head -1)"
+
+hyprctl hyprpaper preload "$img" >/dev/null 2>&1 || true
+hyprctl hyprpaper wallpaper ",$img" || exit 1
+[ -n "$old" ] && [ "$old" != "$img" ] && { hyprctl hyprpaper unload "$old" >/dev/null 2>&1 || true; }
+
+conf="$HOME/.config/hypr/hyprpaper.conf"
+printf 'preload = %s\nwallpaper = ,%s\n' "$img" "$img" > "$conf"
+
+lua="$HOME/.config/hypr/hyprland.lua"
+sed -i -E 's#(wallpaper \\",)[^"]*(\\")#\1'"$img"'\2#' "$lua"
+
+echo "wallpaper set: $img"

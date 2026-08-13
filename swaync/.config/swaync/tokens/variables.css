@@ -1,0 +1,13 @@
+:root {
+  --bg-panel: rgba(30, 30, 46, 0.85);
+  --bg-widget: rgba(49, 50, 68, 0.6);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --accent: rgba(137, 180, 250, 1);
+  --accent-dim: rgba(137, 180, 250, 0.4);
+  --accent-hover: rgba(137, 180, 250, 0.7);
+  --text-primary: rgba(205, 214, 244, 1);
+  --text-secondary: rgba(166, 173, 200, 1);
+  --radius-panel: 16px;
+  --radius-widget: 12px;
+  --t-fast: 150ms ease-in-out;
+}

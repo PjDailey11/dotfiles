@@ -1,0 +1,34 @@
+.widget-mpris {
+  padding: 8px;
+  margin-bottom: 8px;
+  background: var(--bg-widget);
+  border-radius: var(--radius-widget);
+}
+
+.widget-mpris > box.player {
+  padding: 4px;
+}
+
+.widget-mpris image {
+  border-radius: var(--radius-widget);
+}
+
+.widget-mpris > box.player > box > label.title {
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+.widget-mpris > box.player > box > label.subtitle {
+  color: var(--text-secondary);
+}
+
+.widget-mpris button {
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 50%;
+  transition: background var(--t-fast);
+}
+
+.widget-mpris button:hover {
+  background: var(--accent-dim);
+}

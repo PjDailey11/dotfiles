@@ -1,0 +1,43 @@
+.notification {
+  padding: 10px 12px;
+  margin: 4px 0;
+  background: var(--bg-widget);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-widget);
+}
+
+.notification-content {
+  padding: 0;
+}
+
+.notification .summary {
+  color: var(--text-primary);
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.notification .body {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.notification .time {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.notification .close-button {
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 50%;
+  transition: background var(--t-fast);
+}
+
+.notification .close-button:hover {
+  background: var(--accent-dim);
+  color: var(--text-primary);
+}
+
+.notification.critical {
+  border-color: var(--accent);
+}

@@ -1,0 +1,35 @@
+.widget-volume,
+.widget-backlight {
+  padding: 8px;
+  margin-bottom: 8px;
+  background: var(--bg-widget);
+  border-radius: var(--radius-widget);
+}
+
+.widget-volume > label,
+.widget-backlight > label {
+  color: var(--text-secondary);
+  font-size: 16px;
+  min-width: 24px;
+}
+
+.widget-volume scale trough,
+.widget-backlight scale trough {
+  background: var(--border-glass);
+  border-radius: var(--radius-widget);
+  min-height: 8px;
+}
+
+.widget-volume scale trough highlight,
+.widget-backlight scale trough highlight {
+  background: var(--accent);
+  border-radius: var(--radius-widget);
+}
+
+.widget-volume scale slider,
+.widget-backlight scale slider {
+  background: var(--text-primary);
+  border-radius: 50%;
+  min-width: 14px;
+  min-height: 14px;
+}
