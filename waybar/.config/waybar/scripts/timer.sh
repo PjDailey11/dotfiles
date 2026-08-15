@@ -42,7 +42,7 @@ cancel() {
 
 start() {
   local input seconds
-  input=$(rofi -dmenu -p "Timer (10m, 1h30m, 90s)")
+  input=$(printf '5m\n10m\n15m\n25m\n30m\n45m\n1h\n' | rofi -dmenu -p "Timer" -mesg "Pick a preset or type a custom duration (10m, 1h30m, 90s)")
   [[ -z "$input" ]] && exit 0
   seconds=$(parse_duration "$input")
   [[ -z "$seconds" || "$seconds" -le 0 ]] && exit 0
