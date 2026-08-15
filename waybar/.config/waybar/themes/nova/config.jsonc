@@ -16,6 +16,7 @@
   "modules-center": [
     "mpris",
     "clock",
+    "custom/timer",
     "idle_inhibitor"
   ],
   "modules-right": [
@@ -83,7 +84,7 @@
     "on-click": "kitty -e btop"
   },
   "clock": {
-    "format": "{:L%A %H:%M}",
+    "format": "{:L%A %I:%M %p}",
     "format-alt": "{:L%d %B W%V %Y}",
     "tooltip-format": "<span>{calendar}</span>",
     "calendar": {
@@ -150,6 +151,13 @@
       "paused": "▶"
     },
     "ignored-players": ["firefox", "chromium", "brave"]
+  },
+  "custom/timer": {
+    "exec": "~/.config/waybar/scripts/timer.sh",
+    "interval": 1,
+    "return-type": "json",
+    "on-click": "~/.config/waybar/scripts/timer.sh start",
+    "on-click-right": "~/.config/waybar/scripts/timer.sh cancel"
   },
   "idle_inhibitor": {
     "format": "{icon}",

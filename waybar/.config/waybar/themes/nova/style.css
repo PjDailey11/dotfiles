@@ -92,6 +92,7 @@ window#waybar  {
 #tray,
 #cpu,
 #clock,
+#custom-timer,
 #network,
 #bluetooth,
 #pulseaudio,
@@ -139,6 +140,10 @@ tooltip label {
   color: #178b76;
   animation-name: blink-inhibitor;
   animation-duration: 1s;
+}
+
+#custom-timer.active {
+  color: #178b76;
 }
 
 #mpris {
