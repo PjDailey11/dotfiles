@@ -167,4 +167,4 @@ configuration {
   }
 }
 
-@theme "${HOME}/.local/share/rofi/themes/spotlight-dark.rasi"
+@theme "~/.local/share/rofi/themes/current.rasi"
