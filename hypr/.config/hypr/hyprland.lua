@@ -27,7 +27,7 @@ hl.monitor({
 	output = "DP-3",
 	mode = "2560x1440@180",
 	position = "0x0",
-	scale = "1",
+	scale = "1.333333",
 })
 
 -- Adaptive sync. 0 = off, 1 = always, 2 = fullscreen only.
@@ -313,7 +313,7 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(music))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(launcher))
 hl.bind(secondMod .. " + Space", hl.dsp.exec_cmd(runner))
-hl.bind(secondMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
+hl.bind(secondMod .. " + X", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 --
 hl.bind(secondMod .. " + Q", hl.dsp.exec_cmd("pidof wlogout || wlogout"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -336,7 +336,7 @@ hl.bind(secondMod .. " + j", hl.dsp.window.move({ direction = "down" }))
 
 hl.bind(secondMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(secondMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
-hl.bind(secondMod .. " + P", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
+hl.bind(secondMod .. " + P", hl.dsp.exec_cmd("~/.local/bin/hyprshot-region"))
 hl.bind(secondMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/waybar-theme-switch.sh"))
 hl.bind(secondMod .. " + V", hl.dsp.exec_cmd("hyprshade toggle vibrance-strong"))
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("~/.local/bin/keybind-cheatsheet.sh"))
