@@ -17,8 +17,10 @@
 hl.monitor({
 	output = "DP-2",
 	mode = "1920x1080@144",
-	position = "2560x360",
+	position = "1920x0",
 	scale = "1",
+	cm = "srgb",
+	sdrsaturation = 1.3,
 })
 
 hl.monitor({
@@ -60,7 +62,7 @@ local runner = "rofi -show run"
 --
 hl.on("hyprland.start", function()
 	hl.exec_cmd(
-		"sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORMTHEME XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_THEME HYPRCURSOR_SIZE; hyprctl setcursor Bibata-Modern-Amber 24; swaync & waybar & /usr/lib/polkit-kde-authentication-agent-1 & hyprpaper & hypridle & hyprsunset & wl-paste --watch cliphist store & (sleep 1; hyprctl hyprpaper wallpaper \",$HOME/Pictures/Wallpapers/batman-beyond.jpg\") & '"
+		"sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORMTHEME XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_THEME HYPRCURSOR_SIZE & hyprctl setcursor Bibata-Modern-Ice 24; swaync & waybar & /usr/lib/polkit-kde-authentication-agent-1 & hyprpaper & hypridle & hyprsunset & wl-paste --watch cliphist store & (until hyprctl hyprpaper listactive >/dev/null 2>&1; do sleep 0.1; done; hyprctl hyprpaper wallpaper \",$HOME/Pictures/Wallpapers/batman-beyond.jpg\") & '"
 	)
 end)
 
@@ -70,9 +72,9 @@ end)
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
-hl.env("XCURSOR_THEME", "Bibata-Modern-Amber")
+hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Amber")
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
@@ -80,6 +82,11 @@ hl.env("WLR_NO_HARDWARE_CURSORS", "1")
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("GBM_BACKEND", "nvidia-drm")
+
+-- Force Warp terminal to use native Wayland instead of XWayland (fixes
+-- blurry rendering on fractional-scale monitors, WARP_ENABLE_WAYLAND is
+-- Warp's own opt-in flag, unrelated to winit's WINIT_UNIX_BACKEND)
+hl.env("WARP_ENABLE_WAYLAND", "1")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -129,6 +136,8 @@ hl.config({
 		rounding = 10,
 		rounding_power = 2,
 
+		screen_shader = "/home/pj/.config/hypr/shaders/vibrance-strong.glsl",
+
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
 		inactive_opacity = 1.0,
@@ -141,7 +150,7 @@ hl.config({
 		},
 
 		blur = {
-			enabled = false,
+			enabled = true,
 			size = 3,
 			passes = 1,
 			vibrancy = 0.1696,
@@ -240,6 +249,13 @@ hl.config({
 		disable_hyprland_logo = true, -- If true disables the random hyprland logo / anime girl background. :(
 		disable_splash_rendering = true,
 	},
+
+	-- NVIDIA direct scanout leaves layer-shell surfaces (wlogout, hyprlock)
+	-- stale on the non-focused monitor until a damage event (mouse move) forces
+	-- a repaint. Keeping it off trades a little power draw for correct rendering.
+	render = {
+		direct_scanout = false,
+	},
 })
 
 ---------------
@@ -297,11 +313,11 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(music))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(launcher))
 hl.bind(secondMod .. " + Space", hl.dsp.exec_cmd(runner))
-hl.bind(secondMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(secondMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 --
-hl.bind(secondMod .. " + Q", hl.dsp.exec_cmd("~/.local/bin/powermenu.sh"))
+hl.bind(secondMod .. " + Q", hl.dsp.exec_cmd("pidof wlogout || wlogout"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | wofi -dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 -- hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
@@ -322,6 +338,8 @@ hl.bind(secondMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(secondMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(secondMod .. " + P", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 hl.bind(secondMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/waybar-theme-switch.sh"))
+hl.bind(secondMod .. " + V", hl.dsp.exec_cmd("hyprshade toggle vibrance-strong"))
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("~/.local/bin/keybind-cheatsheet.sh"))
 
 -- Task manager (Windows-style shortcut)
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("missioncenter"))
@@ -417,6 +435,12 @@ hl.window_rule({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
+hl.layer_rule({
+	name = "blur-wlogout",
+	match = { namespace = "^wlogout$" },
+	blur = true,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
 	name = "move-hyprland-run",
@@ -426,12 +450,11 @@ hl.window_rule({
 	float = true,
 })
 
--- HyprMod managed settings
-require("hyprland-gui")
-
 hl.config({
 	exec_once = {
 		"nm-applet --indicator",
 		"hyprsunset",
 	},
 })
+
+debug = false

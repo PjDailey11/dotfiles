@@ -46,11 +46,7 @@
       "actions": [
         {
           "label": "",
-          "command": "swaync-client -cp; sleep 0.3; hyprctl dispatch exec 'path/to/your/screenshot.sh'"
-        },
-        {
-          "label": "󰹑",
-          "command": "swaync-client -cp; sleep 0.3; hyprctl dispatch exec 'path/to/your/record.sh'"
+          "command": "swaync-client -cp; hyprctl dispatch exec ~/.local/bin/hyprshot-region"
         },
         {
           "label": "",
