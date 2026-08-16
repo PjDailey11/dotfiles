@@ -340,6 +340,7 @@ hl.bind(secondMod .. " + P", hl.dsp.exec_cmd("~/.local/bin/hyprshot-region"))
 hl.bind(secondMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/waybar-theme-switch.sh"))
 hl.bind(secondMod .. " + V", hl.dsp.exec_cmd("hyprshade toggle vibrance-strong"))
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("~/.local/bin/keybind-cheatsheet.sh"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("rofimoji"))
 
 -- Task manager (Windows-style shortcut)
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("missioncenter"))
