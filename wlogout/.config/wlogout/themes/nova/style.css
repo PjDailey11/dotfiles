@@ -1,0 +1,54 @@
+@define-color background #11151c;
+@define-color bg-alt #1a1f29;
+@define-color foreground #cdd6e0;
+@define-color fg-dim #6b7686;
+@define-color accent #ff3864;
+
+* {
+    font-family: 'JetBrainsMono Nerd Font Propo';
+    font-size: 16px;
+}
+
+window {
+    background-color: alpha(@background, 0.85);
+}
+
+button {
+    color: @fg-dim;
+    background-color: @bg-alt;
+    border: 2px solid alpha(@foreground, 0.08);
+    border-radius: 18px;
+    margin: 14px;
+    background-repeat: no-repeat;
+    background-position: center 30%;
+    background-size: 26%;
+    transition: all 0.15s ease-in-out;
+}
+
+button:focus,
+button:active,
+button:hover {
+    color: @foreground;
+    background-color: alpha(@accent, 0.18);
+    border-color: @accent;
+    outline-style: none;
+}
+
+#lock {
+    background-image: -gtk-icontheme('system-lock-screen-symbolic');
+}
+#logout {
+    background-image: -gtk-icontheme('system-log-out-symbolic');
+}
+#suspend {
+    background-image: -gtk-icontheme('system-suspend-symbolic');
+}
+#hibernate {
+    background-image: -gtk-icontheme('system-hibernate-symbolic');
+}
+#reboot {
+    background-image: -gtk-icontheme('system-reboot-symbolic');
+}
+#shutdown {
+    background-image: -gtk-icontheme('system-shutdown-symbolic');
+}

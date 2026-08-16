@@ -1,0 +1,10 @@
+[config]
+
+# Waybar's mono/athena themes already have their own hand-built style.css
+# and config.jsonc, and must never be regenerated - so this config always
+# and only targets the "wallpaper" theme slot, kept deliberately separate
+# from config.toml.tpl (which the mono/athena backfill also uses) so a
+# rendering mistake can't touch waybar for any other theme.
+[templates.waybar]
+input_path = "~/dotfiles/matugen/.config/matugen/templates/waybar-style.css"
+output_path = "~/dotfiles/waybar/.config/waybar/themes/wallpaper/style.css"

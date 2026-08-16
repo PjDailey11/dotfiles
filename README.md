@@ -16,9 +16,17 @@ it into place, `stow -D <pkg>` removes the links.
 | `nvim`, `btop`, `htop`, `cava`, `lazygit`, `rofi`, `fastfetch`, `gh`, `carapace`, `xsettingsd`, `nwg-look`, `qt6ct`, `swaync`, `fontconfig`, `kitty`, `rtk` | `~/.config/<tool>` |
 | `gtk` | `~/.config/gtk-3.0`, `gtk-4.0`, `gtkrc`, `gtkrc-2.0` |
 | `misc-config` | `~/.config/mimeapps.list` |
-| `hypr` | Hyprland (Lua config): `hyprland.lua`, `hyprpaper.conf`, `hypridle.conf`, `hyprsunset.conf` |
-| `waybar` | waybar config + `themes/{athena,mono,nova}` (theme switch via symlinks, see `waybar-theme-switch.sh`) |
-| `scripts` | `~/.local/bin`: `powermenu.sh`, `waybar-theme-switch.sh`, `hyprshot-region`, `set-wallpaper` |
+| `hypr` | Hyprland (Lua config): `hyprland.lua`, `hyprpaper.conf`, `hypridle.conf`, `hyprsunset.conf`, `hyprlock.conf` (pointer symlink, see below), `themes/{nova,mono,athena,wallpaper}/hyprlock.conf` |
+| `wlogout` | `layout.json`, `style.css` (pointer, see below), `themes/{nova,mono,athena,wallpaper}/style.css` |
+| `waybar` | config + `themes/{nova,mono,athena,wallpaper}` (nova/mono/athena hand-built; wallpaper is matugen-generated) |
+| `matugen` | `config.toml.tpl` + `templates/*` — renders the mono/athena/wallpaper theme slots for hyprlock/wlogout/rofi/qt6ct/waybar. nova is hand-tuned and never regenerated. |
+| `scripts` | `~/.local/bin`: `desktop-theme-switch.sh` (swaps all 5 apps' theme at once, `SUPER+SHIFT+W`), `theme-from-wallpaper.sh` (opt-in matugen regen from current wallpaper, `SUPER+SHIFT+G`, never auto-applies), `matugen-render-theme.sh`, `now-playing.sh`, `hyprshot-region`, `set-wallpaper` |
+
+`hyprlock.conf`, `wlogout/style.css`, `rofi/.local/share/rofi/themes/current.rasi`, and
+`qt6ct/.config/qt6ct/colors/current-dark.conf` are **pointer symlinks**, not stowed as
+regular files — `desktop-theme-switch.sh` is what retargets them to a `themes/<name>/` slot.
+Don't hand-edit the pointer; edit the theme slot it currently points at (or `themes/nova/*`
+directly for the hand-tuned baseline).
 
 Not tracked here on purpose: shell/app history, caches, `.ssh`/`.gnupg`/other credential
 material, `.oh-my-zsh` (upstream framework, bootstrapped separately below), and a few stale/
@@ -27,31 +35,25 @@ unused files left on disk (`hyprland-gui.lua`, `hyprrice/`, `rofi-themes-collect
 ## Install (fresh machine)
 
 ```bash
-sudo pacman -S stow git
+sudo pacman -S git
 
 # oh-my-zsh first — .zshrc sources $ZSH/oh-my-zsh.sh
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 
 git clone <this-repo-url> ~/dotfiles
 cd ~/dotfiles
+./bootstrap.sh
 ```
 
-A fresh account usually already has a stock `.bashrc`/`.bash_profile`/`.gitconfig` (from
-`/etc/skel` or first-run setup). Stow refuses to overwrite real files, so move those aside
-first:
+`bootstrap.sh` installs `stow`, native packages from `packages.lst`, AUR packages from
+`packages-aur.lst` (via `paru`, installed automatically if missing), backs up anything
+already sitting at a path this repo wants to symlink (a stock `.bashrc`, an existing
+`~/.config/foo`, etc. — moved into `~/.dotfiles-backup-<timestamp>/`, not deleted), then
+stows. Run with `--dry-run` first to see what it *would* do without installing or moving
+anything.
 
-```bash
-mkdir -p ~/.dotfiles-stock-backup
-for f in .bashrc .bash_profile .gitconfig; do
-  [ -e "$HOME/$f" ] && [ ! -L "$HOME/$f" ] && mv "$HOME/$f" ~/.dotfiles-stock-backup/
-done
-```
-
-Then:
-
-```bash
-./install.sh
-```
+For a routine re-stow after editing a tracked file (no new packages, nothing to back up),
+`./install.sh` alone is enough — that's what `bootstrap.sh` calls at the end anyway.
 
 ## Verify
 
@@ -60,7 +62,7 @@ readlink -f ~/.zshrc ~/.config/hypr/hyprland.lua ~/.config/waybar/config.jsonc
 # each should resolve back into ~/dotfiles/...
 
 hyprctl reload      # config loads clean, wallpaper appears
-rofi -show drun      # spotlight-dark theme applied
+rofi -show drun      # nova theme applied
 git -C ~/dotfiles status   # clean
 ```
 
