@@ -15,19 +15,20 @@
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
-	output = "DP-2",
-	mode = "1920x1080@144",
-	position = "1920x0",
-	scale = "1",
+	output = "desc:Shenzhen KTC Technology Group H27T22S",
+	mode = "2560x1440@180",
+	position = "0x0",
+	scale = "1.333333",
 	cm = "srgb",
 	sdrsaturation = 1.3,
 })
 
 hl.monitor({
-	output = "DP-3",
-	mode = "2560x1440@180",
-	position = "0x0",
-	scale = "1.333333",
+	output = "desc:Samsung Electric Company F27G3xTF",
+	mode = "1920x1080@144",
+	position = "1920x0",
+	scale = "1",
+	cm = "srgb",
 })
 
 -- Adaptive sync. 0 = off, 1 = always, 2 = fullscreen only.
@@ -62,7 +63,7 @@ local runner = "rofi -show run"
 --
 hl.on("hyprland.start", function()
 	hl.exec_cmd(
-		"sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORMTHEME XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_THEME HYPRCURSOR_SIZE & hyprctl setcursor Bibata-Modern-Ice 24; swaync & waybar & /usr/lib/polkit-kde-authentication-agent-1 & hyprpaper & hypridle & hyprsunset & wl-paste --watch cliphist store & (until hyprctl hyprpaper listactive >/dev/null 2>&1; do sleep 0.1; done; hyprctl hyprpaper wallpaper \",$HOME/Pictures/Wallpapers/batman-beyond.jpg\") & '"
+		"sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORMTHEME XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_THEME HYPRCURSOR_SIZE & hyprctl setcursor Bibata-Modern-Ice 24; swaync & (while true; do waybar; sleep 1; done) & /usr/lib/polkit-kde-authentication-agent-1 & hyprpaper & hypridle & hyprsunset & wl-paste --watch cliphist store & (until hyprctl hyprpaper listactive >/dev/null 2>&1; do sleep 0.1; done; hyprctl hyprpaper wallpaper \",$HOME/Pictures/Wallpapers/batman-beyond.jpg\") & '"
 	)
 end)
 
@@ -337,9 +338,11 @@ hl.bind(secondMod .. " + j", hl.dsp.window.move({ direction = "down" }))
 hl.bind(secondMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(secondMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(secondMod .. " + P", hl.dsp.exec_cmd("~/.local/bin/hyprshot-region"))
+hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd("~/.local/bin/hyprshot-region-quick"))
 hl.bind(secondMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/desktop-theme-switch.sh"))
 hl.bind(secondMod .. " + G", hl.dsp.exec_cmd("~/.local/bin/theme-from-wallpaper.sh"))
 hl.bind(secondMod .. " + V", hl.dsp.exec_cmd("hyprshade toggle vibrance-strong"))
+hl.bind(secondMod .. " + N", hl.dsp.exec_cmd("~/.local/bin/hyprsunset-toggle.sh"))
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("~/.local/bin/keybind-cheatsheet.sh"))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("rofimoji"))
 
@@ -460,3 +463,11 @@ hl.config({
 })
 
 debug = false
+
+-----------------------
+---- HYPRWHSPR STT ----
+-----------------------
+
+-- Push-to-talk: hold to record, release to stop
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("hyprwhspr record start"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("hyprwhspr record stop"), { release = true })
