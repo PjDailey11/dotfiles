@@ -1,22 +1,11 @@
-# Show system info on kitty startup, and re-render on resize.
+# Show system info on kitty startup.
 # Must run before the p10k instant-prompt block below - any console output
 # after it trips p10k's "console output during init" warning.
-# config.jsonc draws the info boxes as fixed-width strings (~90 cols total
-# with the logo) that wrap and mangle below that width, so use the
-# border-free config-narrow.jsonc instead in smaller/split windows.
-# fastfetch isn't resident - it prints once and the terminal reflows that
-# static text on resize, mangling the boxes. Re-run on SIGWINCH to fix.
-_fastfetch_render() {
-	[[ -n "$KITTY_WINDOW_ID" ]] || return
-	clear
-	if (( $(tput cols) >= 100 )); then
-		fastfetch
-	else
-		fastfetch --config ~/.config/fastfetch/config-narrow.jsonc
-	fi
-}
-TRAPWINCH() { _fastfetch_render }
-_fastfetch_render
+# fastfetch prints once and kitty reflows that static text on resize, so use
+# the border-free config-narrow.jsonc at every width; it survives reflow.
+# No SIGWINCH re-render: it would clear the screen and wipe work whenever a
+# split opens. Wide config.jsonc is intentionally unused here.
+[[ -n "$KITTY_WINDOW_ID" ]] && fastfetch --config ~/.config/fastfetch/config-narrow.jsonc
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
