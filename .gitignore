@@ -1,3 +1,10 @@
 .DS_Store
 *.bak
 .omc/
+*.orig
+*.swp
+.env*
+id_*
+*.pem
+*.key
+*.backup
