@@ -1,13 +1,17 @@
-@define-color background #11151c;
-@define-color foreground #cdd6e0;
+@define-color background #0a0a0a;
+@define-color bg-alt #0a0a0a;
+@define-color foreground #ff3864;
+@define-color fg-dim #6b7686;
+@define-color accent #ff3864;
 
 * {
   border: none;
   padding: 0px;
   min-height: 0;
   font-family: 'JetBrainsMono Nerd Font Propo';
-  font-weight: normal;
+  font-weight: 600;
   font-size: 12px;
+  letter-spacing: 0.3px;
 }
 #waybar > .horizontal {
     padding-top: 2px;
@@ -16,20 +20,21 @@
 window#waybar  {
   background-color: @background;
   color: @foreground;
-  border-bottom: 2px solid alpha(@foreground, 0.9);
+  border: 1px solid alpha(@accent, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
   transition-property: background-color;
   transition-duration: .5s;
-  border-left: 2px solid alpha(@foreground, 0.9);
-  border-right: 2px solid alpha(@foreground, 0.9);
-  border-radius: 2px;
 }
 
 #window {
-  text-shadow: 0px 0px 2px alpha(@foreground, 0.4);
+  color: @accent;
+  text-shadow: none;
 }
 
 #custom-launcher {
   font-size: 14px;
+  color: @accent;
 }
 
 .modules-left {
@@ -38,8 +43,8 @@ window#waybar  {
 .modules-center {
   border-radius: 0;
   padding: 0 10px;
-  border-left: 1px solid alpha(@foreground, 0.2);
-  border-right: 1px solid alpha(@foreground, 0.2);
+  border-left: 1px solid alpha(@foreground, 0.12);
+  border-right: 1px solid alpha(@foreground, 0.12);
 }
 .modules-right {
   margin-right: 8px;
@@ -48,7 +53,7 @@ window#waybar  {
 #workspaces {
     background: transparent;
     margin: 3px 0px;
-    padding: 10px 6px;
+    padding: 6px;
     margin-left: -6px;
     margin-top: 0px;
     margin-bottom: 0px;
@@ -59,16 +64,19 @@ window#waybar  {
     min-height: 8px;
     padding: 1px;
     margin: 0 6px;
-    border-radius: 2px;
-    background-color: alpha(@foreground, 0.75);
+    border-radius: 4px;
+    background-color: alpha(@foreground, 0.25);
+    font-size: 12.5px;
+    font-weight: 800;
     transition: all 0.15s ease-in-out;
 }
 
 #workspaces button.active,
 #workspaces button:hover {
-    background-color: @foreground;
+    background-color: @accent;
+    box-shadow: 0 0 6px alpha(@accent, 0.6);
     min-width: 25px;
-    border-radius: 2px;
+    border-radius: 4px;
     transition: all 0.15s ease-in-out;
 }
 #workspaces button.empty {
@@ -79,15 +87,8 @@ window#waybar  {
     font-size: 0px;
 }
 
-#workspaces button {
-    font-size: 12.5px;
-    background: @foreground;
-    font-weight: 800;
-}
-
 #memory,
 #mpris,
-#custom-expand-icon,
 #hyprland-window,
 #tray,
 #cpu,
@@ -98,9 +99,22 @@ window#waybar  {
 #pulseaudio,
 #custom-launcher,
 #idle_inhibitor {
-  min-width: 12px;
-  padding: 0 4px;
-  margin: 1px 3px 1px 3px;
+  padding: 2px 6px;
+  margin: 1px 2px;
+  background-color: @bg-alt;
+  border-radius: 6px;
+  transition: all 0.15s ease-in-out;
+}
+
+#memory:hover,
+#cpu:hover,
+#clock:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#custom-launcher:hover,
+#idle_inhibitor:hover {
+  background-color: alpha(@accent, 0.18);
 }
 
 #custom-expand-icon {
@@ -112,11 +126,11 @@ window#waybar  {
 }
 
 tooltip {
- padding: 4px;
+ padding: 6px 10px;
  background: @background;
  font-size: 10px;
- border: 1px solid alpha(@foreground, 0.8);
- border-radius: 8px;
+ border: 1px solid alpha(@accent, 0.35);
+ border-radius: 10px;
 }
 tooltip label {
     color: @foreground;
@@ -137,13 +151,13 @@ tooltip label {
  }
 
 #idle_inhibitor.activated {
-  color: #178b76;
+  color: @accent;
   animation-name: blink-inhibitor;
   animation-duration: 1s;
 }
 
 #custom-timer.active {
-  color: #178b76;
+  color: @accent;
 }
 
 #mpris {
@@ -158,6 +172,6 @@ tooltip label {
 
 @keyframes blink {
     to {
-        color: #4a4a4a;
+        color: @fg-dim;
     }
 }

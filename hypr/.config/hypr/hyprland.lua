@@ -65,6 +65,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd(
 		"sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORMTHEME XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_THEME HYPRCURSOR_SIZE & hyprctl setcursor Bibata-Modern-Ice 24; swaync & (while true; do waybar; sleep 1; done) & /usr/lib/polkit-kde-authentication-agent-1 & hyprpaper & hypridle & hyprsunset & wl-paste --watch cliphist store & (until hyprctl hyprpaper listactive >/dev/null 2>&1; do sleep 0.1; done; hyprctl hyprpaper wallpaper \",$HOME/Pictures/Wallpapers/batman-beyond.jpg\") & '"
 	)
+	-- graphical-session.target is never active here, so the enabled unit won't autostart
+	hl.exec_cmd("sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY; systemctl --user start hyprwhspr'")
 end)
 
 -------------------------------
@@ -213,10 +215,10 @@ hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5, bezier = "o
 -- })
 
 for i = 1, 5 do
-	hl.workspace_rule({ workspace = tostring(i), monitor = "DP-3" })
+	hl.workspace_rule({ workspace = tostring(i), monitor = "desc:Shenzhen KTC Technology Group H27T22S" })
 end
 for i = 6, 10 do
-	hl.workspace_rule({ workspace = tostring(i), monitor = "DP-2" })
+	hl.workspace_rule({ workspace = tostring(i), monitor = "desc:Samsung Electric Company F27G3xTF" })
 end
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more

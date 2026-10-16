@@ -3,19 +3,42 @@ set -euo pipefail
 
 STATE_FILE="$HOME/.cache/waybar-timer-end"
 PID_FILE="$HOME/.cache/waybar-timer-pid"
+TOTAL_FILE="$HOME/.cache/waybar-timer-total"
+LOG_FILE="$HOME/.cache/waybar-timer.log"
+
+exec 2>>"$LOG_FILE"
+
+# Rotating clock-quadrant icon, sweeping clockwise as the timer drains.
+stage_icon() {
+  case "$1" in
+    0) printf '\xe2\x97\xb7' ;;
+    1) printf '\xe2\x97\xb6' ;;
+    2) printf '\xe2\x97\xb5' ;;
+    *) printf '\xe2\x97\xb4' ;;
+  esac
+}
 
 status() {
   if [[ -f "$STATE_FILE" ]]; then
-    local end now remaining
+    local end now remaining total elapsed stage icon
     end=$(cat "$STATE_FILE")
     now=$(date +%s)
     remaining=$(( end - now ))
     if (( remaining > 0 )); then
-      printf '{"text": "\xe2\x8f\262 %02d:%02d", "class": "active", "tooltip": "Right-click to cancel"}\n' \
-        $(( remaining / 60 )) $(( remaining % 60 ))
+      total=$(cat "$TOTAL_FILE" 2>/dev/null || echo 0)
+      stage=0
+      if (( total > 0 )); then
+        elapsed=$(( total - remaining ))
+        (( elapsed < 0 )) && elapsed=0
+        stage=$(( elapsed * 4 / total ))
+        (( stage > 3 )) && stage=3
+      fi
+      icon=$(stage_icon "$stage")
+      printf '{"text": "%s %02d:%02d", "class": "active", "tooltip": "Right-click to cancel"}\n' \
+        "$icon" $(( remaining / 60 )) $(( remaining % 60 ))
       return
     fi
-    rm -f "$STATE_FILE" "$PID_FILE"
+    rm -f "$STATE_FILE" "$PID_FILE" "$TOTAL_FILE"
   fi
   printf '{"text": "\xe2\x8f\262", "tooltip": "Click to set a timer"}\n'
 }
@@ -37,7 +60,7 @@ cancel() {
   if [[ -f "$PID_FILE" ]]; then
     kill "$(cat "$PID_FILE")" 2>/dev/null || true
   fi
-  rm -f "$STATE_FILE" "$PID_FILE"
+  rm -f "$STATE_FILE" "$PID_FILE" "$TOTAL_FILE"
 }
 
 start() {
@@ -50,6 +73,7 @@ start() {
   cancel
 
   echo $(( $(date +%s) + seconds )) > "$STATE_FILE"
+  echo "$seconds" > "$TOTAL_FILE"
 
   ( sleep "$seconds" &
     echo $! > "$PID_FILE"
