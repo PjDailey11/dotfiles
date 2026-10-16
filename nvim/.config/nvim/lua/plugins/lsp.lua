@@ -187,6 +187,31 @@ vim.lsp.config('eslint', {
 		'.eslintrc', '.eslintrc.js', '.eslintrc.json', 'package.json', '.git',
 	},
 	capabilities = capabilities,
+	-- vscode-eslint-language-server reads workspaceFolder from these settings;
+	-- missing it gives `"path" argument must be of type string`.
+	settings = {
+		validate = 'on',
+		useESLintClass = false,
+		experimental = { useFlatConfig = false },
+		codeActionOnSave = { enable = false, mode = 'all' },
+		format = false,
+		quiet = false,
+		onIgnoredFiles = 'off',
+		rulesCustomizations = {},
+		run = 'onType',
+		problems = { shortenToSingleLine = false },
+		nodePath = '',
+		workingDirectory = { mode = 'location' },
+	},
+	before_init = function(_, config)
+		local root = config.root_dir
+		if root then
+			config.settings.workspaceFolder = {
+				uri = vim.uri_from_fname(root),
+				name = vim.fn.fnamemodify(root, ':t'),
+			}
+		end
+	end,
 })
 
 vim.lsp.config('bashls', {
