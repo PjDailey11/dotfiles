@@ -21,6 +21,7 @@ it into place, `stow -D <pkg>` removes the links.
 | `waybar` | config + `themes/{nova,mono,athena,wallpaper}` (nova/mono/athena hand-built; wallpaper is matugen-generated) |
 | `matugen` | `config.toml.tpl` + `templates/*` — renders the mono/athena/wallpaper theme slots for hyprlock/wlogout/rofi/qt6ct/waybar. nova is hand-tuned and never regenerated. |
 | `scripts` | `~/.local/bin`: `desktop-theme-switch.sh` (swaps all 5 apps' theme at once, `SUPER+SHIFT+W`), `theme-from-wallpaper.sh` (opt-in matugen regen from current wallpaper, `SUPER+SHIFT+G`, never auto-applies), `matugen-render-theme.sh`, `now-playing.sh`, `hyprshot-region`, `set-wallpaper` |
+| `keyd` | `default.conf` — **not stowed**, target is `/etc/keyd/default.conf` (root-owned, outside `$HOME`). Caps Lock: tap = Esc, hold = Ctrl. See install note below. |
 
 `hyprlock.conf`, `wlogout/style.css`, `rofi/.local/share/rofi/themes/current.rasi`, and
 `qt6ct/.config/qt6ct/colors/current-dark.conf` are **pointer symlinks**, not stowed as
@@ -64,6 +65,16 @@ readlink -f ~/.zshrc ~/.config/hypr/hyprland.lua ~/.config/waybar/config.jsonc
 hyprctl reload      # config loads clean, wallpaper appears
 rofi -show drun      # nova theme applied
 git -C ~/dotfiles status   # clean
+```
+
+`keyd`'s config lives at `/etc/keyd/default.conf`, outside stow's `$HOME` reach, so
+`bootstrap.sh` installs the package but does not link the config. One-time manual step
+after `bootstrap.sh`:
+
+```bash
+sudo mkdir -p /etc/keyd
+sudo ln -sf ~/dotfiles/keyd/default.conf /etc/keyd/default.conf
+sudo systemctl enable --now keyd
 ```
 
 `gh`'s `~/.config/gh/hosts.yml` is tracked here as-is (no OAuth token present at time of
