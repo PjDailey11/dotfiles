@@ -10,7 +10,7 @@ wallpaper="$(hyprctl hyprpaper listactive | awk '{print $2}' | head -1)"
 ~/.local/bin/matugen-render-theme.sh wallpaper image "$wallpaper" --prefer saturation
 
 matugen image "$wallpaper" -c ~/.config/matugen/config-waybar-wallpaper.toml -m dark --prefer saturation
-cp ~/dotfiles/waybar/.config/waybar/themes/nova/config.jsonc \
-	~/dotfiles/waybar/.config/waybar/themes/wallpaper/config.jsonc
+cp ~/dotfiles/waybar/themes/nova/config.jsonc \
+	~/dotfiles/waybar/themes/wallpaper/config.jsonc
 
 notify-send "Theme regenerated" "Run the desktop theme switcher and pick 'wallpaper' to apply"

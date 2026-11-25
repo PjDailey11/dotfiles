@@ -6,5 +6,5 @@
 # from config.toml.tpl (which the mono/athena backfill also uses) so a
 # rendering mistake can't touch waybar for any other theme.
 [templates.waybar]
-input_path = "~/dotfiles/matugen/.config/matugen/templates/waybar-style.css"
-output_path = "~/dotfiles/waybar/.config/waybar/themes/wallpaper/style.css"
+input_path = "~/dotfiles/matugen/templates/waybar-style.css"
+output_path = "~/dotfiles/waybar/themes/wallpaper/style.css"
