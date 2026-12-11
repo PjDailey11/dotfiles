@@ -85,8 +85,8 @@ hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
-hl.env("WLR_NO_HARDWARE_CURSORS", "1")
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
+hl.env("NVD_BACKEND", "direct")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("GBM_BACKEND", "nvidia-drm")
 
@@ -464,7 +464,6 @@ hl.window_rule({
 hl.config({
 	exec_once = {
 		"nm-applet --indicator",
-		"hyprsunset",
 	},
 })
 
