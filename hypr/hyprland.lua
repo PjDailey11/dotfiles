@@ -32,11 +32,15 @@ hl.monitor({
 })
 
 -- Adaptive sync. 0 = off, 1 = always, 2 = fullscreen only.
--- Starting at 2: always-on VRR across two panels with different refresh
--- ceilings (180Hz + 144Hz) is a known cause of flicker on NVIDIA.
+-- 3 = fullscreen + game/video content type only.
+-- Always-on VRR across two panels with different refresh ceilings
+-- (180Hz + 144Hz) flickers on NVIDIA. 2 (any fullscreen) still made the
+-- Samsung DP-1 flicker black with Firefox F11 while scrolling on DP-2
+-- (2026-12-09): a static page drops DP-1 toward its VRR floor. Firefox
+-- reports contentType none, so 3 keeps VRR for games only.
 hl.config({
 	misc = {
-		vrr = 2,
+		vrr = 3,
 	},
 })
 
