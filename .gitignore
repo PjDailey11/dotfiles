@@ -8,3 +8,6 @@ id_*
 *.pem
 *.key
 *.backup
+
+# gh writes auth tokens here when no keyring is available
+gh/hosts.yml
