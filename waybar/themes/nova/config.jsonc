@@ -4,24 +4,28 @@
   "reload_style_on_change": true,
   "position": "top",
   "spacing": 0,
-  "height": 32,
-  "margin-top": 4,
-  "margin-bottom": 4,
-  "margin-left": 8,
-  "margin-right": 8,
+  "height": 42,
+  "margin-top": 2,
+  "margin-bottom": 0,
+  "margin-left": 12,
+  "margin-right": 12,
   "modules-left": [
     "custom/launcher",
     "hyprland/workspaces",
+    "custom/minimized",
     "hyprland/window"
   ],
   "modules-center": [
     "mpris",
     "clock",
     "custom/timer",
-    "idle_inhibitor"
+    "idle_inhibitor",
+    "custom/clear-notifs"
   ],
   "modules-right": [
     "tray",
+    "custom/mouse-battery",
+    "custom/kbd-battery",
     "bluetooth",
     "network",
     "pulseaudio",
@@ -57,16 +61,34 @@
     "max-length": 55,
     "rewrite": {
       " - ": "",
-      "(.*?) - Chromium - chromium": "  $1 ",
-      "(.*chrome)...(.*)": "  $1 ",
-      "(.*nvim)...(.*)": "  $2 ",
-      "^.*btop( .*|$)": " 󰧨 BTOP $1 ",
-      "(.*) - Spotify": "  $1 ",
-      "(.*) - kitty": "   $1 ",
-      "(.*) - org.gnome.Nautilus": " 󰣆 $1 ",
-      "(.*) - nemo": " 󰣆 $1 ",
-      "(.*Steam)...(.*)": "  $1 "
+      "(.*?) - Chromium - chromium": "  $1",
+      "(.*chrome)...(.*)": " $1",
+      "(.*nvim)...(.*)": " $2",
+      "^.*btop( .*|$)": "󰧨 btop$1",
+      "(.*) — Mozilla Firefox - firefox": "󰈹 $1",
+      "(.*) - Spotify": " $1",
+      "(.*) - kitty": " $1",
+      "(.*) - org.gnome.Nautilus": "󰣆 $1",
+      "(.*) - nemo": "󰣆 $1",
+      "(.*Steam)...(.*)": " $1"
     }
+  },
+  "custom/mouse-battery": {
+    "exec": "~/.config/waybar/scripts/device-battery.py mouse",
+    "interval": 60,
+    "return-type": "json"
+  },
+  "custom/kbd-battery": {
+    "exec": "~/.config/waybar/scripts/device-battery.py keyboard",
+    "interval": 300,
+    "return-type": "json"
+  },
+  "custom/minimized": {
+    "exec": "~/.config/waybar/scripts/minimize.py status",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 8,
+    "on-click": "~/.config/waybar/scripts/minimize.py menu"
   },
   "custom/launcher": {
     "format": "󰣇",
@@ -76,12 +98,14 @@
   },
   "cpu": {
     "interval": 2,
-    "format": "{usage}% 󰍛",
+    "format": "<span color='#ff3864' size='115%'></span> <span color='#b9a9ae'>CPU</span> {usage}%",
+    "tooltip-format": "CPU load: {usage}%\nClick: btop",
     "on-click": "kitty -e btop"
   },
   "memory": {
     "interval": 2,
-    "format": "{percentage}% ",
+    "format": "<span color='#ff3864' size='115%'></span> <span color='#b9a9ae'>RAM</span> {percentage}%",
+    "tooltip-format": "{used:0.1f}G / {total:0.1f}G used",
     "on-click": "kitty -e btop"
   },
   "clock": {
@@ -95,9 +119,9 @@
       "format": {
         "month": "<span color='#ffead3'><b>{}</b></span>",
         "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-        "today": "<span color='#ff6699'><b>{}</b></span>",
-      },
-    },
+        "today": "<span color='#ff6699'><b>{}</b></span>"
+      }
+    }
   },
   "network": {
     "format-icons": [
@@ -107,10 +131,11 @@
       "󰤥",
       "󰤨"
     ],
-    "format": "{icon}",
-    "format-wifi": "{icon}",
-    "format-ethernet": "󰀂",
-    "format-disconnected": "󰤮",
+    "format": "<span color='#ff3864' size='115%'>{icon}</span> {essid}",
+    "format-wifi": "<span color='#ff3864' size='115%'>{icon}</span> {essid}",
+    "format-ethernet": "<span color='#ff3864' size='115%'>󰈀</span> Wired",
+    "format-disconnected": "<span color='#ff3864' size='115%'>󰤮</span> Offline",
+    "max-length": 18,
     "tooltip-format-wifi": "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
     "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
     "tooltip-format-disconnected": "Disconnected",
@@ -119,39 +144,60 @@
     "on-click": "kitty -e nmtui"
   },
   "bluetooth": {
-    "format": "󰂯",
-    "format-disabled": "󰂲",
-    "format-connected": "󰂱",
-    "tooltip-format": "Devices connected: {num_connections}",
+    "format": "<span color='#ff3864' size='115%'>󰂯</span> On",
+    "format-off": "<span color='#ff3864' size='115%'>󰂲</span> Off",
+    "format-disabled": "<span color='#ff3864' size='115%'>󰂲</span> Off",
+    "format-connected": "<span color='#ff3864' size='115%'>󰂱</span> {device_alias}",
+    "max-length": 18,
+    "tooltip-format": "Bluetooth on, {num_connections} connected",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
     "on-click": "blueman-manager"
   },
   "pulseaudio": {
-    "format": "{icon}{volume}%",
+    "format": "<span color='#ff3864' size='115%'>{icon}</span> <span color='#b9a9ae'>Vol</span> {volume}%",
     "on-click": "pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-    "tooltip-format": "Playing at {volume}%",
+    "tooltip-format": "{desc}\nVolume {volume}%",
     "scroll-step": 5,
-    "format-muted": "",
+    "format-muted": "<span color='#ff3864' size='115%'>󰝟</span> Muted",
     "format-icons": {
-      "default": [
-        "",
-        " ",
-        " "
-      ]
+      "default": ["󰕿", "󰖀", "󰕾"]
     }
   },
   "mpris": {
-    "format": "󰋎",
-    "format-paused": "<span color='grey'>{status_icon}</span>",
-    "max-length": 20,
+    "format": "<span color='#ff3864' size='115%'>{player_icon}</span> {dynamic}",
+    "format-paused": "<span color='#b9a9ae'><span color='#ff3864'>{status_icon}</span> Paused</span>",
+    "dynamic-len": 28,
+    "dynamic-order": ["title", "artist"],
+    "tooltip-format": "{player}: {dynamic}\nClick: play/pause",
     "player-icons": {
-      "default": "⏸",
-      "mpv": "🎵"
+      "default": "󰽴",
+      "mpv": "󰽴"
     },
     "status-icons": {
-      "paused": "▶"
+      "paused": "󰐊"
     },
     "ignored-players": ["firefox", "chromium", "brave"]
+  },
+  "custom/clear-notifs": {
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "escape": true,
+    "format": "<span color='#ff3864' size='115%'>{icon}</span> {text}",
+    "format-icons": {
+      "notification": "󰅸",
+      "none": "󰂜",
+      "dnd-notification": "󰪑",
+      "dnd-none": "󰪑",
+      "inhibited-notification": "󰅸",
+      "inhibited-none": "󰂜",
+      "dnd-inhibited-notification": "󰪑",
+      "dnd-inhibited-none": "󰪑"
+    },
+    "tooltip-format": "{text} notifications\nClick: clear all\nRight click: open panel",
+    "on-click": "swaync-client -C",
+    "on-click-right": "swaync-client -t -sw"
   },
   "custom/timer": {
     "exec": "~/.config/waybar/scripts/timer.sh",
@@ -161,14 +207,16 @@
     "on-click-right": "~/.config/waybar/scripts/timer.sh cancel"
   },
   "idle_inhibitor": {
-    "format": "{icon}",
+    "format": "<span color='#ff3864' size='115%'>{icon}</span>",
     "format-icons": {
-      "activated": "●",
-      "deactivated": "◯"
-    }
+      "activated": "󰛊 Awake",
+      "deactivated": "󰾫 <span color='#b9a9ae'>Auto</span>"
+    },
+    "tooltip-format-activated": "Screen stays on\nClick: allow sleep",
+    "tooltip-format-deactivated": "Screen sleeps when idle\nClick: keep awake"
   },
   "tray": {
     "icon-size": 12,
     "spacing": 12
-  },
+  }
 }

@@ -1,0 +1,2 @@
+# Let the logged-in user query the Aula keyboard battery (Compx receiver, interface 1 only).
+SUBSYSTEM=="hidraw", ATTRS{bInterfaceNumber}=="01", IMPORT{builtin}="usb_id", ENV{ID_VENDOR_ID}=="3554", ENV{ID_MODEL_ID}=="fa09", TAG+="uaccess"

@@ -1,7 +1,8 @@
 @define-color background #0a0a0a;
 @define-color bg-alt #0a0a0a;
 @define-color foreground #ff3864;
-@define-color fg-dim #6b7686;
+@define-color fg-dim #9c8d92;
+@define-color text #f7eef0;
 @define-color accent #ff3864;
 
 * {
@@ -13,22 +14,15 @@
   font-size: 12px;
   letter-spacing: 0.3px;
 }
-#waybar > .horizontal {
-    padding-top: 2px;
-}
 
-window#waybar  {
-  background-color: @background;
-  color: @foreground;
-  border: 1px solid alpha(@accent, 0.25);
-  border-radius: 10px;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
-  transition-property: background-color;
-  transition-duration: .5s;
+window#waybar {
+  background: transparent;
+  color: @text;
 }
 
 #window {
-  color: @accent;
+  color: alpha(@text, 0.85);
+  font-weight: 500;
   text-shadow: none;
 }
 
@@ -37,14 +31,22 @@ window#waybar  {
   color: @accent;
 }
 
+/* Three glass islands. Hyprland blurs behind anything above 0.3 alpha,
+   so the glow stays below that and the fills stay above it. */
+.modules-left,
+.modules-center,
+.modules-right {
+  background-image: linear-gradient(to bottom, rgba(58, 14, 27, 0.72), rgba(10, 6, 8, 0.66));
+  border: 1px solid alpha(@accent, 0.45);
+  border-top-color: alpha(#ff8fa6, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 0 7px alpha(@accent, 0.28);
+  margin: 4px 0;
+  padding: 0 6px;
+}
+
 .modules-left {
   margin-left: 8px;
-}
-.modules-center {
-  border-radius: 0;
-  padding: 0 10px;
-  border-left: 1px solid alpha(@foreground, 0.12);
-  border-right: 1px solid alpha(@foreground, 0.12);
 }
 .modules-right {
   margin-right: 8px;
@@ -53,8 +55,7 @@ window#waybar  {
 #workspaces {
     background: transparent;
     margin: 3px 0px;
-    padding: 6px;
-    margin-left: -6px;
+    padding: 8px 6px;
     margin-top: 0px;
     margin-bottom: 0px;
 }
@@ -63,7 +64,7 @@ window#waybar  {
     min-width: 8px;
     min-height: 8px;
     padding: 1px;
-    margin: 0 6px;
+    margin: 0 4px;
     border-radius: 4px;
     background-color: alpha(@foreground, 0.25);
     font-size: 12.5px;
@@ -74,7 +75,7 @@ window#waybar  {
 #workspaces button.active,
 #workspaces button:hover {
     background-color: @accent;
-    box-shadow: 0 0 6px alpha(@accent, 0.6);
+    box-shadow: 0 0 10px alpha(@accent, 0.9);
     min-width: 25px;
     border-radius: 4px;
     transition: all 0.15s ease-in-out;
@@ -89,7 +90,7 @@ window#waybar  {
 
 #memory,
 #mpris,
-#hyprland-window,
+#window,
 #tray,
 #cpu,
 #clock,
@@ -98,11 +99,15 @@ window#waybar  {
 #bluetooth,
 #pulseaudio,
 #custom-launcher,
+#custom-clear-notifs,
+#custom-mouse-battery,
+#custom-kbd-battery,
+#custom-minimized,
 #idle_inhibitor {
-  padding: 2px 6px;
-  margin: 1px 2px;
-  background-color: @bg-alt;
-  border-radius: 6px;
+  padding: 0 10px;
+  margin: 4px 3px;
+  background-color: transparent;
+  border-radius: 7px;
   transition: all 0.15s ease-in-out;
 }
 
@@ -113,6 +118,12 @@ window#waybar  {
 #bluetooth:hover,
 #pulseaudio:hover,
 #custom-launcher:hover,
+#custom-clear-notifs:hover,
+#custom-timer:hover,
+#mpris:hover,
+#custom-mouse-battery:hover,
+#custom-kbd-battery:hover,
+#custom-minimized:hover,
 #idle_inhibitor:hover {
   background-color: alpha(@accent, 0.18);
 }
@@ -126,14 +137,14 @@ window#waybar  {
 }
 
 tooltip {
- padding: 6px 10px;
+ padding: 8px 12px;
  background: @background;
- font-size: 10px;
+ font-size: 11px;
  border: 1px solid alpha(@accent, 0.35);
  border-radius: 10px;
 }
 tooltip label {
-    color: @foreground;
+    color: @text;
     font-weight: normal;
 }
 
@@ -147,7 +158,7 @@ tooltip label {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   animation-direction: alternate;
-  color: @foreground;
+  color: @text;
  }
 
 #idle_inhibitor.activated {
@@ -156,12 +167,29 @@ tooltip label {
   animation-duration: 1s;
 }
 
+#custom-mouse-battery.stale,
+#custom-kbd-battery.stale {
+  color: @fg-dim;
+}
+
+/* The theme foreground is already red, so warnings use amber. */
+#custom-mouse-battery.low,
+#custom-kbd-battery.low {
+  color: #ffcc66;
+}
+
+#custom-mouse-battery.critical,
+#custom-kbd-battery.critical {
+  color: @background;
+  background-color: #ffcc66;
+}
+
 #custom-timer.active {
   color: @accent;
 }
 
 #mpris {
-  color: @foreground;
+  color: @text;
   animation: repeat;
   animation-name: blink;
   animation-duration: 3s;

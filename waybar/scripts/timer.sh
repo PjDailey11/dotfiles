@@ -11,10 +11,10 @@ exec 2>>"$LOG_FILE"
 # Rotating clock-quadrant icon, sweeping clockwise as the timer drains.
 stage_icon() {
   case "$1" in
-    0) printf '\xe2\x97\xb7' ;;
-    1) printf '\xe2\x97\xb6' ;;
-    2) printf '\xe2\x97\xb5' ;;
-    *) printf '\xe2\x97\xb4' ;;
+    0) printf '%s' '󰞌' ;;
+    1) printf '%s' '󰔟' ;;
+    2) printf '%s' '󰚭' ;;
+    *) printf '%s' '󱦟' ;;
   esac
 }
 
@@ -40,7 +40,7 @@ status() {
     fi
     rm -f "$STATE_FILE" "$PID_FILE" "$TOTAL_FILE"
   fi
-  printf '{"text": "\xe2\x8f\262", "tooltip": "Click to set a timer"}\n'
+  printf '{"text": "<span color=\x27#ff3864\x27 size=\x27115%%\x27>󰔛</span> Timer", "tooltip": "Click to set a timer"}\n'
 }
 
 # "10m", "1h30m", "90s", or a bare number (seconds)
