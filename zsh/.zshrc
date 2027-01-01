@@ -136,3 +136,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Cap ninja parallelism to avoid RAM/swap thrashing on large builds (e.g. LLVM)
 alias ninja='ninja -j8'
+
+# CMake: write compile_commands.json for clangd, and compile through ccache
+export CMAKE_EXPORT_COMPILE_COMMANDS=ON
+export CMAKE_C_COMPILER_LAUNCHER=ccache
+export CMAKE_CXX_COMPILER_LAUNCHER=ccache
