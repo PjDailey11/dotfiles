@@ -67,7 +67,7 @@ local runner = "rofi -show run"
 --
 hl.on("hyprland.start", function()
 	hl.exec_cmd(
-		"sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORMTHEME XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_THEME HYPRCURSOR_SIZE & hyprctl setcursor Bibata-Modern-Ice 24; swaync & (while true; do waybar; sleep 1; done) & /usr/lib/polkit-kde-authentication-agent-1 & hyprpaper & hypridle & hyprsunset & wl-paste --watch cliphist store & (until hyprctl hyprpaper listactive >/dev/null 2>&1; do sleep 0.1; done; hyprctl hyprpaper wallpaper \",$HOME/Pictures/Wallpapers/batman-beyond.jpg\") & '"
+		"sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORMTHEME XCURSOR_THEME XCURSOR_SIZE HYPRCURSOR_THEME HYPRCURSOR_SIZE; hyprctl setcursor Bibata-Modern-Ice 24; systemctl --user start swaync.service & (while true; do waybar; sleep 1; done) & /usr/lib/polkit-kde-authentication-agent-1 & hyprpaper & hypridle & hyprsunset & wl-paste --watch cliphist store & (until hyprctl hyprpaper listactive >/dev/null 2>&1; do sleep 0.1; done; hyprctl hyprpaper wallpaper \",$HOME/Pictures/Wallpapers/batman-beyond.jpg\") & '"
 	)
 	-- graphical-session.target is never active here, so the enabled unit won't autostart
 	hl.exec_cmd("sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY; systemctl --user start hyprwhspr'")
@@ -94,6 +94,9 @@ hl.env("GBM_BACKEND", "nvidia-drm")
 -- blurry rendering on fractional-scale monitors, WARP_ENABLE_WAYLAND is
 -- Warp's own opt-in flag, unrelated to winit's WINIT_UNIX_BACKEND)
 hl.env("WARP_ENABLE_WAYLAND", "1")
+-- XWayland renders at native resolution (no blocky upscaling); Steam scales its own UI
+hl.config({ xwayland = { force_zero_scaling = true } })
+hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1.33")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -169,37 +172,33 @@ hl.config({
 	},
 })
 
--- Custom Bezier Curves
-hl.curve("smoothOut", { type = "bezier", points = { { 0.36, 0 }, { 0.66, -0.56 } } })
-hl.curve("smoothIn", { type = "bezier", points = { { 0.25, 1 }, { 0.5, 1 } } })
-hl.curve("overshot", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
-hl.curve("softSnap", { type = "bezier", points = { { 0.4, 0 }, { 0.2, 1 } } })
-hl.curve("fluent", { type = "bezier", points = { { 0.0, 0.0 }, { 0.2, 1.0 } } })
-hl.curve("easeInOutExpo", { type = "bezier", points = { { 0.87, 0 }, { 0.13, 1 } } })
+-- Motion: ease-out arrivals, quicker exits, no overshoot. Speed is in 100ms.
+hl.curve("ease", { type = "bezier", points = { { 0.22, 1 }, { 0.36, 1 } } })
+hl.curve("exit", { type = "bezier", points = { { 0.4, 0 }, { 1, 1 } } })
 
 -- Windows
-hl.animation({ leaf = "windows", enabled = true, speed = 5, bezier = "overshot", style = "popin 80%" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 5, bezier = "overshot", style = "popin 80%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 4, bezier = "smoothOut", style = "popin 95%" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "softSnap" })
+hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "ease", style = "popin 90%" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 3, bezier = "ease", style = "popin 90%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 2, bezier = "exit", style = "popin 92%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, bezier = "ease" })
 
 -- Layers
-hl.animation({ leaf = "layersIn", enabled = true, speed = 7, bezier = "smoothIn", style = "slide right" })
-hl.animation({ leaf = "layersOut", enabled = true, speed = 8, bezier = "softSnap", style = "slide right" })
+hl.animation({ leaf = "layersIn", enabled = true, speed = 2.5, bezier = "ease", style = "fade" })
+hl.animation({ leaf = "layersOut", enabled = true, speed = 1.8, bezier = "exit", style = "fade" })
 
 -- Fade
-hl.animation({ leaf = "fade", enabled = true, speed = 4, bezier = "smoothIn" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 4, bezier = "smoothIn" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 4, bezier = "smoothOut" })
-hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 4, bezier = "smoothIn" })
-hl.animation({ leaf = "fadeShadow", enabled = true, speed = 4, bezier = "smoothIn" })
-hl.animation({ leaf = "fadeDim", enabled = true, speed = 4, bezier = "smoothIn" })
-hl.animation({ leaf = "fadeDpms", enabled = true, speed = 4, bezier = "smoothIn" })
-hl.animation({ leaf = "fadeLayers", enabled = true, speed = 3, bezier = "softSnap" })
+hl.animation({ leaf = "fade", enabled = true, speed = 2.5, bezier = "ease" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 2.5, bezier = "ease" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 2.5, bezier = "exit" })
+hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 2.5, bezier = "ease" })
+hl.animation({ leaf = "fadeShadow", enabled = true, speed = 2.5, bezier = "ease" })
+hl.animation({ leaf = "fadeDim", enabled = true, speed = 2.5, bezier = "ease" })
+hl.animation({ leaf = "fadeDpms", enabled = true, speed = 4, bezier = "ease" })
+hl.animation({ leaf = "fadeLayers", enabled = true, speed = 2.5, bezier = "ease" })
 
 -- Workspaces
-hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "overshot", style = "slidefade 30%" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5, bezier = "overshot", style = "slidefadevert 30%" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3.5, bezier = "ease", style = "slidefade 20%" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "ease", style = "slidefadevert 20%" })
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- "Smart gaps" / "No gaps when only"
 -- uncomment all if you wish to use that.
@@ -367,6 +366,10 @@ end
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
+-- Minimize to special:minimized, restore from a list
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("~/.config/waybar/scripts/minimize.py hide"))
+hl.bind(mainMod .. " + CTRL + N", hl.dsp.exec_cmd("~/.config/waybar/scripts/minimize.py menu"))
+
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
@@ -450,6 +453,13 @@ hl.layer_rule({
 	name = "blur-wlogout",
 	match = { namespace = "^wlogout$" },
 	blur = true,
+})
+
+hl.layer_rule({
+	name = "blur-waybar",
+	match = { namespace = "^waybar$" },
+	blur = true,
+	ignore_alpha = 0.3, -- gaps and glow stay unblurred
 })
 
 -- Hyprland-run windowrule
