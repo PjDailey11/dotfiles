@@ -36,6 +36,17 @@ if [ -s packages-aur.lst ]; then
 	run paru -S --needed --noconfirm - <packages-aur.lst
 fi
 
+if command -v rustup >/dev/null; then
+	echo "Setting up Rust..."
+	run rustup default stable
+	run rustup component add rust-analyzer rust-src clippy rustfmt
+fi
+
+if command -v code >/dev/null; then
+	echo "Installing VS Code extensions..."
+	while read -r ext; do run code --install-extension "$ext" </dev/null; done <vscode/extensions.txt
+fi
+
 echo "Linking..."
 ./install.sh "$@"
 

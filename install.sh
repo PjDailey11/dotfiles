@@ -27,6 +27,7 @@ links=(
 	"rofi/config.rasi        $HOME/.config/rofi/config.rasi"
 	"rofi/themes             $HOME/.local/share/rofi/themes"
 	"scripts                 $HOME/.local/bin"
+	"vscode/settings.json    $HOME/.config/Code/User/settings.json"
 )
 for pkg in btop cava fastfetch fontconfig gh htop hypr kitty lazygit matugen nvim \
 	nwg-look qt6ct rtk swaync waybar wlogout xsettingsd; do
