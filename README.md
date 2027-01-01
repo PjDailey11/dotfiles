@@ -6,6 +6,8 @@
 
 A dual-monitor Wayland desktop with switchable themes and a C, C++, Rust, Go, Zig and Java toolchain.
 
+<img src="assets/desktop.png" alt="Desktop with the nova theme: three red Waybar islands over a black Batman Beyond wallpaper" width="100%">
+
 [Install](#install) · [Keys](#keys) · [Themes](#themes) · [Development](#development) · [Layout](#layout)
 
 </div>
